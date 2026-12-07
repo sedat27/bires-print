@@ -19,4 +19,4 @@ RUN mkdir -p /data
 
 ENV PATH="/opt/venv/bin:$PATH"
 
-CMD ["python3", "/app/app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--threads", "4", "--timeout", "90", "app:app"]
