@@ -1,0 +1,30 @@
+name: BİRES Print
+version: "1.0.0"
+slug: bires_print
+description: BİRES PDF yazdırma portalı
+url: https://github.com/sedat27/bires-print
+startup: services
+boot: auto
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: BİRES Print Web Portalı
+webui: http://[HOST]:[PORT:8080]
+watchdog: false
+options:
+  cups_host: 192.168.1.133
+  cups_port: 631
+  password: ""
+  max_upload_mb: 20
+schema:
+  cups_host: str
+  cups_port: int
+  password: password
+  max_upload_mb: int
